@@ -28,7 +28,7 @@
 }
 
 .sidebarContainer {
-  width: fit-content;
+  width: var(--sidebar-width);
   position: fixed;
   top: 0;
   left: 0;

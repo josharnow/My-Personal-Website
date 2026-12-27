@@ -22,7 +22,7 @@ const NavbarMenuButton = ({ toggle, isOpen }: {
         aria-label={ isOpen ? "Close navigation menu" : "Open navigation menu" }
         aria-expanded={ isOpen }
         aria-controls="mobile-navigation-menu"
-        className="inline-flex items-center md:hidden h-fit w-16 overflow-visible rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+        className="inline-flex shrink-0 items-center sm:hidden h-fit w-11 xs:w-14 overflow-visible rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
         onClick={ handleButtonClick }
       >
         {/* SOURCE - https://www.sliderrevolution.com/resources/css-hamburger-menu/ */ }

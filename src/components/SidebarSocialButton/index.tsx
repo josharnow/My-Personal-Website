@@ -36,7 +36,7 @@ const SidebarSocialButton = ({href, popoverContent, children}: SidebarSocialButt
         ) }
       >
         <Link
-          className="px-4 py-2 rounded-md text-white text-center relative overflow-hidden bg-black flex justify-center shadow-3xl shadow-blue-500 w-fit"
+          className="px-4 py-2 rounded-md text-white text-center relative overflow-hidden bg-black flex justify-center shadow-3xl shadow-blue-500 w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
           href={ href }
           target="_blank"
           rel="noreferrer"
