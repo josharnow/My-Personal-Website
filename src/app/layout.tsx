@@ -98,6 +98,23 @@ const structuredData = {
   ],
 };
 
+const speculationRules = {
+  prefetch: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: "/go/*" } },
+          { not: { href_matches: "/3d-demo" } },
+          { not: { href_matches: "/3d-demo/*" } },
+          { not: { href_matches: "/*.pdf" } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+};
+
 // NOTE - I installed this locally despite being available as a Google font because Google doesn't have a variable font version of IBM Plex Sans
 const ibmPlexSans = localFont({ 
   src: [
@@ -141,6 +158,12 @@ export default async function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           } }
         />
+        <script
+          type="speculationrules"
+          dangerouslySetInnerHTML={ {
+            __html: JSON.stringify(speculationRules).replace(/</g, "\\u003c"),
+          } }
+        />
       </head>
       <body className={ classNames(ibmPlexSans.className, "h-screen w-screen") }>
         <a href="#main-content" className="fixed left-4 top-4 z-[3000] -translate-y-24 rounded-md bg-white px-4 py-2 font-medium text-black shadow-lg transition-transform focus:translate-y-0">
@@ -153,8 +176,7 @@ export default async function RootLayout({
             <main
               id="main-content"
               tabIndex={ -1 }
-              className={ classNames(styles.main, "relative top-20 sm:top-0 sm:grow bg-black ")}
-              style={{ marginLeft: 'var(--sidebar-width, 0px)', maxWidth: 'calc(100vw - var(--sidebar-width, 0px))' }}
+              className={ classNames(styles.main, "relative top-20 sm:top-0 sm:grow bg-black sm:ml-[var(--sidebar-width)] sm:w-[calc(100%-var(--sidebar-width))] min-w-0") }
             >
               {children}
             </main>

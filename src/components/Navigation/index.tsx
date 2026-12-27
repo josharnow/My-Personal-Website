@@ -42,38 +42,43 @@ const Navigation= () => {
       href: "/",
       icon: IdentificationIcon,
       current: segment === null ? true : false,
+      prefetch: true,
     },
     {
       name: "Career & Education Timeline",
       href: "/career-and-education-timeline",
       icon: BuildingOffice2Icon,
       current: `/${segment}` === "/career-and-education-timeline" ? true : false,
+      prefetch: true,
     },
     {
       name: "Portfolio Sample",
       href: "/portfolio",
       icon: RocketLaunchIcon,
       current: `/${segment}` === "/portfolio" ? true : false,
+      prefetch: true,
     },
     {
       name: "Technologies",
       href: "/technologies",
       icon: WrenchScrewdriverIcon,
       current: `/${segment}` === "/technologies" ? true : false,
+      prefetch: true,
     },
     {
       name: "3D Demo",
       href: "/3d-demo",
       icon: CubeTransparentIcon,
       current: `/${segment}` === "/3d-demo" ? true : false,
+      prefetch: false,
     },
   ];
 
   return (
     <>
       {/* NOTE - This is a hacky fix I came up with to make the sidebar sticky and still use flex-grow to grow the main content on the screen. Now my main content can remain as server components while still being properly sized 🎉 */}
-      <Sidebar isOpen={ isOpen } toggle={ toggle } navigationOptions={ navigationOptions  } />
-      <Navbar toggle={ toggle } isOpen={ isOpen } navigationOptions={ navigationOptions } />
+      <Sidebar isOpen={ isOpen } toggle={ toggle } navigationOptions={ navigationOptions } segment={ segment } />
+      <Navbar toggle={ toggle } isOpen={ isOpen } navigationOptions={ navigationOptions } segment={ segment } />
     </>
   );
 };

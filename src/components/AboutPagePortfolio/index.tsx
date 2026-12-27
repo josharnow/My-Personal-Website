@@ -35,6 +35,7 @@ const AboutPagePortfolio = forwardRef(function AboutPagePortfolio(props, ref: Re
             <MovingBorderButton
               as={ Link }
               href="/portfolio"
+              prefetch={ true }
               borderRadius="1.75rem"
               className="bg-slate-700 !text-white border-slate-800 font-medium z-10 text-3xl sm:text-lg md:text-xl w-fit h-fit px-4 py-2 text-balance"
               duration={ 5000.0 }

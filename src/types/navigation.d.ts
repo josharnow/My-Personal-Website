@@ -3,4 +3,5 @@ type NavigationOption = {
   href: string,
   icon: any,
   current?: boolean,
+  prefetch?: boolean,
 }

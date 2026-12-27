@@ -213,3 +213,53 @@
 .navigationLinkIcon {
   transition: color 0.75s allow-discrete;
 }
+
+.mobileNavLabel {
+  font-size: 11px;
+  line-height: 1rem;
+}
+
+.wideLabel {
+  display: none;
+}
+
+.srOnlyBelowWide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@media (min-width: 400px) {
+  .mobileNavLabel {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}
+
+@media (min-width: 520px) {
+  .mobileNavLabel {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .wideLabel {
+    display: inline;
+  }
+
+  .srOnlyBelowWide {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
